@@ -139,7 +139,9 @@ pre  { padding: 14px 16px; line-height: 1.55; }
 pre > code, .highlight code { color: $text; padding: 0; border: 0; background: none; }
 
 // Dark syntax theme for Rouge (overrides minima's light one)
-.highlight, .highlight pre { background: $bg-raised; }
+.highlight, .highlight pre,
+.highlighter-rouge .highlight,
+.highlighter-rouge pre.highlight { background: $bg-raised; }
 .highlight {
   .c, .ch, .cd, .cm, .cpf, .c1, .cs { color: #6b7385; font-style: italic; }
   .err { color: #ff7b72; background: none; }
