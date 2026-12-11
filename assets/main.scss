@@ -62,8 +62,13 @@ hr { border: 0; border-top: 1px solid $border; margin: 2.5rem 0; }
   font-weight: 700;
   letter-spacing: -0.02em;
   font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 22px;
+  font-size: 16px;
   line-height: 64px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 90px); // leave room for the nav
+  @media screen and (max-width: 600px) { font-size: 13px; letter-spacing: -0.03em; }
 }
 .site-title:hover { color: $accent; text-decoration: none; }
 
