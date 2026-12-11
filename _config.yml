@@ -1,0 +1,14 @@
+title: My Blog
+description: Notes and writing
+author: ""
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+permalink: /:year/:month/:slug/
+url: "https://logprobs.top"
+baseurl: ""
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
