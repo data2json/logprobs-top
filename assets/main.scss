@@ -3,20 +3,20 @@
 ---
 
 // ---- Palette -------------------------------------------------------------
-$bg:          #0e1116;
-$bg-raised:   #151a21;
-$border:      #232a34;
-$text:        #d4d8df;
-$text-strong: #f0f2f5;
-$muted:       #8a93a2;
-$accent:      #7fb4ff;
-$accent-soft: #b39dff;
+$bg:          #09090b;
+$bg-raised:   #111114;
+$border:      rgba(255, 255, 255, 0.08);
+$text:        #f4f4f5;
+$text-strong: #ffffff;
+$muted:       #71717a;
+$accent:      #10b981;
+$accent-soft: #10b981;
 
 // ---- Minima 2.5 variable overrides (must come before the import) ---------
-$base-font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$base-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $base-font-size:   17px;
 $base-line-height: 1.7;
-$content-width:    720px;
+$content-width:    880px;
 
 $text-color:       $text;
 $background-color: $bg;
@@ -26,6 +26,8 @@ $grey-color-light: $border;
 $grey-color-dark:  $text-strong;
 
 @import "minima";
+
+$mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
 // ---- Base -----------------------------------------------------------------
 html { color-scheme: dark; }
@@ -51,50 +53,7 @@ a:hover      { color: $text-strong; text-decoration: underline; text-underline-o
 
 hr { border: 0; border-top: 1px solid $border; margin: 2.5rem 0; }
 
-// ---- Header / footer ------------------------------------------------------
-.site-header {
-  border-top: 0;
-  border-bottom: 1px solid $border;
-  min-height: 64px;
-}
-.site-title, .site-title:visited {
-  color: $text-strong;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 16px;
-  line-height: 64px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: calc(100% - 90px); // leave room for the nav
-  @media screen and (max-width: 600px) { font-size: 13px; letter-spacing: -0.03em; }
-}
-.site-title:hover { color: $accent; text-decoration: none; }
-
-.site-nav {
-  line-height: 64px;
-  .page-link { color: $muted; }
-  .page-link:hover { color: $text-strong; }
-  @media screen and (max-width: 600px) {
-    background-color: $bg-raised;
-    border-color: $border;
-    .menu-icon > svg path { fill: $muted; }
-  }
-}
-
-.site-footer { border-top: 1px solid $border; color: $muted; }
-.footer-heading { color: $text-strong; }
-.svg-icon { fill: $muted; }
-
 // ---- Post list / post -----------------------------------------------------
-.post-list-heading { color: $text-strong; font-size: 22px; }
-.post-list > li { margin-bottom: 1.6rem; }
-.post-link { font-weight: 600; }
-.post-link, .post-link:visited { color: $text-strong; }
-.post-link:hover { color: $accent; text-decoration: none; }
-.post-meta { color: $muted; font-size: 14px; }
-
 .post-title { font-size: 40px; letter-spacing: -0.025em; }
 @media screen and (max-width: 600px) { .post-title { font-size: 30px; } }
 
@@ -125,7 +84,6 @@ table {
 }
 
 // ---- Code -----------------------------------------------------------------
-$mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
 
 pre, code {
   font-family: $mono;
@@ -165,4 +123,105 @@ pre > code, .highlight code { color: $text; padding: 0; border: 0; background: n
   .ge { font-style: italic; }
   .gs { font-weight: bold; }
   .w  { color: #4b5263; }
+}
+
+// ---- Header / footer ------------------------------------------------------
+.bar { border-bottom: 1px solid $border; font: 13px/1 $mono; }
+.bar-in, .foot-in { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.bar-in::after, .foot-in::after { content: none; }
+.bar-in { height: 52px; }
+.wordmark, .wordmark:visited { color: $text; font-weight: 600; white-space: nowrap; span { color: $accent; } }
+.bar nav {
+  display: flex; align-items: center; gap: 16px;
+  a, a:visited { color: $muted; }
+  a:hover { color: $text; }
+}
+button { font: 12px/1 $mono; color: $text; background: $bg-raised; border: 1px solid $border; border-radius: 5px; padding: 6px 9px; cursor: pointer; }
+button:hover { border-color: $accent; }
+:focus-visible { outline: 2px solid $accent; outline-offset: 2px; }
+[hidden] { display: none !important; }
+.kbd { white-space: nowrap; }
+.foot { border-top: 1px solid $border; padding: 20px 0; font: 12px/1.7 $mono; color: $muted; }
+.foot-in { flex-wrap: wrap; }
+.ok { color: $accent; }
+
+// ---- Sampler ---------------------------------------------------------------
+.sampler {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px;
+  padding: 18px; margin-bottom: 28px; border: 1px solid $border; border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba($accent, 0.09), transparent 60%),
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 18px 18px,
+    $bg-raised;
+}
+.s-left { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.tagline { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; margin: 0; min-height: 114px; font-size: 20px; }
+.tagline .tok {
+  font: 600 18px/1.2 $mono; padding: 5px 8px; background: $bg;
+  &[aria-pressed="true"] { border-color: $accent; background: rgba($accent, 0.16); }
+  &.mutated { color: $accent; }
+}
+.s-controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 12px $mono;
+  label { min-width: 44px; }
+  input { flex: 1; min-width: 100px; accent-color: $accent; }
+}
+.s-right { font: 12px/24px $mono; ol { list-style: none; margin: 0; } }
+.row {
+  display: grid; grid-template-columns: 9ch 7ch 7ch minmax(0, 1fr); gap: 8px; align-items: center; white-space: nowrap;
+  &.head { color: $muted; border-bottom: 1px solid $border; }
+  &.on { color: $accent; }
+}
+.track { height: 6px; background: $border; border-radius: 3px; overflow: hidden; }
+.track i { display: block; height: 100%; background: $accent; transform-origin: left; transform: scaleX(0); transition: transform 0.25s ease; }
+
+// ---- Post ledger -----------------------------------------------------------
+.ledger-h { margin: 0 0 8px; font: 600 12px $mono; letter-spacing: 0.1em; text-transform: uppercase; color: $muted; }
+.ledger {
+  list-style: none; margin: 0; border-top: 1px solid $border;
+  li { border-bottom: 1px solid $border; }
+  a, a:visited {
+    display: grid; grid-template-columns: 11ch minmax(0, 1fr) auto; gap: 16px; align-items: center;
+    padding: 14px 12px; border-left: 2px solid transparent; color: $text; text-decoration: none;
+  }
+  a:hover, a:focus-visible { background: rgba(255, 255, 255, 0.03); border-left-color: $accent; }
+  time, .tag, .arrow { font: 12px $mono; color: $muted; }
+  strong, .l-sub { display: block; overflow-wrap: anywhere; }
+  .l-sub { color: $muted; font-size: 14px; }
+  .l-end { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; }
+  .tag { border: 1px solid $border; border-radius: 4px; padding: 0 6px; }
+  .arrow { display: inline-block; margin-left: 6px; transition: transform 0.2s; }
+  a:hover .arrow { transform: translateX(4px); color: $accent; }
+}
+
+// ---- Command palette -------------------------------------------------------
+#cmd {
+  width: calc(100% - 32px); max-width: 520px; margin: 12vh auto auto; padding: 0;
+  color: $text; background: $bg-raised; border: 1px solid $border; border-radius: 10px; font: 13px $mono;
+  &::backdrop { background: rgba(0, 0, 0, 0.7); }
+  input { width: 100%; box-sizing: border-box; padding: 14px; font: inherit; font-size: 16px; color: $text; background: none; border: 0; border-bottom: 1px solid $border; }
+  ul { list-style: none; margin: 0; max-height: 50vh; overflow: auto; }
+  li { padding: 9px 14px; border-left: 2px solid transparent; cursor: pointer; }
+  li[aria-selected="true"] { background: rgba(255, 255, 255, 0.05); border-left-color: $accent; }
+  small { color: $muted; margin-left: 8px; }
+  p { margin: 0; padding: 0 14px; color: $accent; overflow-wrap: anywhere; }
+}
+
+// ---- Responsive, contrast, motion ------------------------------------------
+@media screen and (max-width: 700px) {
+  .sampler { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .tagline { min-height: 110px; }
+  .bar-in { font-size: 12px; }
+  .bar nav { gap: 10px; }
+  .ledger a, .ledger a:visited { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .ledger time { grid-column: 1 / -1; }
+}
+html.hc {
+  body { background: #000; color: #fff; }
+  .bar a, .foot, .ledger time, .ledger .tag, .ledger .l-sub, .row.head, .ledger-h, .post-meta, #cmd small { color: #d4d4d8; }
+  .bar, .foot, .sampler, .ledger, .ledger li, .ledger .tag, button, #cmd { border-color: #a1a1aa; }
+  .sampler { background: #000; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

@@ -1,0 +1,14 @@
+<dialog id="cmd" aria-label="Command palette">
+  <input id="cmd-q" type="text" placeholder="Search posts or run a command…" autocomplete="off" spellcheck="false"
+    role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-label="Search posts and commands">
+  <ul id="cmd-list" role="listbox">
+    {%- for post in site.posts %}
+    <li role="option" id="cmd-p{{ forloop.index }}" data-href="{{ post.url | relative_url }}">{{ post.title | escape }} <small>{{ post.date | date: "%Y-%m-%d" }}</small></li>
+    {%- endfor %}
+    <li role="option" id="cmd-about" data-href="{{ "/about/" | relative_url }}">Go to About</li>
+    <li role="option" id="cmd-rss" data-copy="{{ "/feed.xml" | absolute_url }}">Copy RSS URL</li>
+    <li role="option" id="cmd-re" data-act="resample" data-home="{{ "/" | relative_url }}">Resample Hero</li>
+    <li role="option" id="cmd-hc" data-act="contrast">Toggle High-Contrast</li>
+  </ul>
+  <p id="cmd-msg" role="status"></p>
+</dialog>

@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{%- include sampler.html -%}
+{{ content }}
+<section id="posts" aria-labelledby="posts-h">
+  <h2 id="posts-h" class="ledger-h">Posts</h2>
+  <ul class="ledger">
+    {%- for post in site.posts %}
+    <li>
+      <a href="{{ post.url | relative_url }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <span class="l-main">
+          <strong>{{ post.title | escape }}</strong>
+          {%- assign sub = post.subtitle | default: post.description %}
+          {%- if sub %}<span class="l-sub">{{ sub | strip_html | escape }}</span>{% endif %}
+        </span>
+        <span class="l-end">
+          {%- for tag in post.tags %}<span class="tag">{{ tag | escape }}</span>{% endfor -%}
+          <span class="arrow" aria-hidden="true">→</span>
+        </span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
