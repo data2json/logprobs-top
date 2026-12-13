@@ -5,7 +5,7 @@ date: 2026-12-13 20:55:00 +0000
 tags: [sgf, kv-cache, long-context, qwen, triton, inference]
 ---
 
-We built a clean-room PyTorch implementation of **Semantic Gravity Fields (SGF)** — based on Curtis Siemens's [*Fixed Memory, Long Context: Semantic Gravity Fields for Unmodified Language Models*](https://arxiv.org/abs/2612.17084v1) — and ran it on an **unmodified `Qwen/Qwen3.5-0.8B`** on a single RTX 4090 with `flash-linear-attention` Triton kernels.
+We built a clean-room PyTorch implementation of **Semantic Gravity Fields (SGF)** ([github.com/data2json/sgf](https://github.com/data2json/sgf)) — based on Curtis Siemens's [*Fixed Memory, Long Context: Semantic Gravity Fields for Unmodified Language Models*](https://arxiv.org/abs/2612.17084v1) — and ran it on an **unmodified `Qwen/Qwen3.5-0.8B`** on a single RTX 4090 with `flash-linear-attention` Triton kernels.
 
 **What "clean-room" means here:** The paper specifies the resident tier layout, pre-RoPE centroid algebra, bounded frame mapper, and shared-weight KV rehydration protocol, while withholding exact slot budgets, the pairwise merge-cost function, the orbital write gate, and the recall scorer. Our slot budgets (`S = 1,024`) were derived from the paper's reported frame/byte tables, and the merge cost, surprisal gate, and two-stage recall scorer are our own clean-room approximations. These numbers validate our clean-room implementation rather than reproducing the paper's exact method.
 
