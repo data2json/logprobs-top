@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Trunk-Frozen Rank-1 Calculator GRPO (and Why Soft Prose Rewards Hurt)"
+title: "Trunk-Frozen Rank-1 Calculator GRPO (and a Caution on Soft Prose Rewards)"
 date: 2026-12-13 00:06:00 +0000
 tags: [rlvr, grpo, lora, gsm8k, qwen, series]
 ---
 
-*Part 6 (finale) of a 6-part series of field notes on small-model post-training, residual-stream geometry, and bare-metal inference. [Read Part 5 here.]({{ "/2026/12/zero-training-gsm8k-loop-onset-attractors/" | relative_url }})*
+*Part 6 of a 7-part series of field notes on small-model post-training, residual-stream geometry, and bare-metal inference. [Read Part 5 here.]({{ "/2026/12/zero-training-gsm8k-loop-onset-attractors/" | relative_url }})*
 
 ---
 
@@ -13,7 +13,7 @@ Across Parts 2–4, we saw a consistent architectural division of labor in `Qwen
 
 That suggests a concrete post-training bet: **if you freeze `embed_tokens` and `layers.0..10` bit-exactly, how much reasoning lift can you get from a single rank-1 (`r = 1`) LoRA on `layers.11..23`?**
 
-On `Qwen/Qwen3.5-0.8B-Base` with multi-turn calculator GRPO, the answer is: **more than double the accuracy, using `0.043%` of the model's parameters—and adding a dense LLM "step-quality" reward on top actively makes it worse.**
+On `Qwen/Qwen3.5-0.8B-Base` with multi-turn calculator GRPO, the answer is: **more than double the accuracy, using `0.043%` of the model's parameters**—and in a single-seed follow-up, bolting a dense LLM "step-quality" reward on top slowed training by `2.7×` while trending worse on accuracy.
 
 ---
 
@@ -51,13 +51,13 @@ Accuracy collapses from **`47.77%` → `8.31%`** when `<tool_call>` is blocked. 
 
 ---
 
-## 3. Negative Result: Dense LLM Prose-Step Rewards Degrade Verifiable Math GRPO
+## 3. Caution: Adding Dense LLM Prose-Step Rewards
 
 A tempting follow-up in RLVR is to "densify" the sparse outcome reward by adding a process-style LLM judge that scores intermediate reasoning steps.
 
 We tested this head-to-head on the exact same constant-LR GRPO setup (`t128_p8_r` vs. `t128_p8`), adding a 6-question single-pass `Intern-Decision-4B` step-prose reward on top of the exact calculator-verified outcome reward.
 
-It was a clean, decisive negative result:
+In a single-seed head-to-head comparison at `N = 200` (`101` vs. `84` correct, `p ≈ 0.09` unpaired), the extra reward moved every metric in the wrong direction:
 
 | GRPO Reward Setup (`Qwen3.5-0.8B-Base`, `r = 1`, const LR) | GSM8K Acc (`N = 200`) | Mean Tokens | Wall-Clock Time |
 |---|---:|---:|---:|
@@ -69,18 +69,10 @@ Adding soft prose-step rewards:
 - **Inflated output length by `+46%`** (`117 → 171` tokens)
 - **Nearly tripled training time** (`5,267s → 14,306s`)
 
-When an exact symbolic or numeric verifier already exists, bolting a soft LLM process rubric onto the reward signal doesn't guide the policy—it introduces exploitable gradient interference that rewards verbose prose over concise symbolic delegation.
+This is a single-seed `N = 200` comparison (`p ≈ 0.09` unpaired) rather than a multi-seed proof, so the accuracy gap alone isn't conclusive—but combined with `+46%` longer outputs and `2.7×` wall-clock cost, our working hypothesis is that when an exact symbolic verifier already exists, a soft LLM process rubric adds gradient noise that rewards verbose prose over concise symbolic delegation.
 
 ---
 
-### Series Wrap-Up
+### Next in the Series
 
-That wraps up this 6-part tour through `/home/essobi/exp1`:
-1. [Reverse-Engineering LIMA's Combinatorial Structure]({{ "/2026/12/reverse-engineering-lima-combinatorial-structure/" | relative_url }})
-2. [The 1/W Attention-Sink Mirage & Layer-10's Continuous Manifold]({{ "/2026/12/layer10-attention-sink-mirage-and-manifold-steering/" | relative_url }})
-3. [A 42 KB Pure C99 Zero-VRAM Prompt Router]({{ "/2026/12/pure-c99-zero-vram-prompt-router/" | relative_url }})
-4. [Inside the Residual Stream: Jacobian-Lens (L23–L28) & Perplexity–Structure Divergence]({{ "/2026/12/jacobian-lens-concept-graphs-and-perplexity-divergence/" | relative_url }})
-5. [Zero-Training 17.1% → 50.5% GSM8K via Loop-Onset Attractors]({{ "/2026/12/zero-training-gsm8k-loop-onset-attractors/" | relative_url }})
-6. **Trunk-Frozen Rank-1 Calculator GRPO (and Why Soft Prose Rewards Hurt)** *(this post)*
-
-The common thread across all six: small models already have far more structure inside their residual streams than their raw benchmark scores suggest—if you check for confounds (`1/W` sinks, scraping caps, static-pruning jitter, soft-reward interference) before you reach for bigger models or bigger datasets.
+In **Part 7** (the finale), we drop the calculator entirely and ask how few prompts RLVR actually needs—matching full ~3,200-prompt GSM8K GRPO with **5 prompts total** (~33 minutes of compute), starting with the exact same wind-pressure-on-a-sail prompt from Part 4. [Read Part 7 here.]({{ "/2026/12/beating-full-grpo-on-gsm8k-with-5-prompts/" | relative_url }})

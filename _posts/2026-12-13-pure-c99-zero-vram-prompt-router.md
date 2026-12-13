@@ -5,7 +5,7 @@ date: 2026-12-13 00:03:00 +0000
 tags: [systems, c99, routing, qwen, inference, series]
 ---
 
-*Part 3 of a 6-part series of field notes on small-model post-training, residual-stream geometry, and bare-metal inference. [Read Part 2 here.]({{ "/2026/12/layer10-attention-sink-mirage-and-manifold-steering/" | relative_url }})*
+*Part 3 of a 7-part series of field notes on small-model post-training, residual-stream geometry, and bare-metal inference. [Read Part 2 here.]({{ "/2026/12/layer10-attention-sink-mirage-and-manifold-steering/" | relative_url }})*
 
 ---
 
@@ -23,7 +23,7 @@ Yes. We built two layers of it in pure C99:
 
 Every stage of the Compact 4D Layer-10 feature pipeline—z-scoring, 6-channel PCA, `[1, W, log(1+W), 1/W]` OLS length residualization, and whitened `K = 4` Varimax rotation—is **affine**.
 
-That means the entire pipeline collapses with **zero approximation loss** (`1.07e-14` max float64 error, `100.00%` exact cell match on held-out `N = 300` LIMA test) into a single `4 × 21` matrix multiply (`384 bytes`) over just **17 sparse channels** of `mean_h10` (`[0, 2, 3, 7, 14, 17, 19, 29, 39, 46, 47, 55, 59, 334, 1010, 1538, 2472]`) plus 4 surface scalars `[rp_count, W, log1p(W), 1/W]`.
+That means the entire pipeline collapses algebraically (`1.07e-14` max error in float64, `2.51e-6` in float32, and `100.00%` exact cell match on held-out `N = 300` LIMA test) into a **`384-byte`** float32 parameter block—a `4 × 21` weight matrix (`336 B`), `4` bias floats (`16 B`), and `8` trit thresholds (`32 B`)—over just **17 sparse channels** of `mean_h10` (`[0, 2, 3, 7, 14, 17, 19, 29, 39, 46, 47, 55, 59, 334, 1010, 1538, 2472]`) plus 4 surface scalars `[rp_count, W, log1p(W), 1/W]`.
 
 Quantizing each of the 4 orthogonal axes into `Low / Med / High` (`3⁴ = 81` regimes, `100%` populated in LIMA train and test) is a branchless base-3 index into a **`2,592-byte`** (`81 × 32 B`, 8% of L1 data cache) Empirical-Bayes prior table:
 
@@ -69,7 +69,7 @@ Our pure C99 library (`libqwen4b_l10_w8a32.so`, `42 KB`, linking only `libc + li
 | **4B `L0–10` `W8FP32`** | PyTorch OneDNN | `1.52 GB` | `22.3 s` | `517.0 ms` | — | `99.50%` | `0.9999` |
 | **4B `L0–10` C99 `W8A32` (Champion)** | **Pure C99 (`42 KB`)** | `1.15 GiB` | **`0.62 ms`** | **`159.4 ms`** | **5.91/s** (`511K/d`) | **`99.50%`** | **`0.99995`** |
 
-Because `mmap` shares the read-only weight pages across processes, throughput scales linearly across CPU pods: **~2.04M prompts/day** on a 16-core Ryzen and **~8.17M–24.5M+ prompts/day** on 64–192 core EPYC nodes (before even counting DDR5 + AVX-512).
+Because `mmap` shares the read-only weight pages across processes, throughput should scale linearly across CPU pods: projecting conservatively from the measured 4-core Haswell rate at `1.0×` per-core IPC gives **~2.04M prompts/day** on a 16-core Ryzen and **~8.17M–24.5M+ prompts/day** on 64–192 core EPYC nodes (linear projections, not measured on those chips, and before any DDR5/AVX-512 gains).
 
 ---
 

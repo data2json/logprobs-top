@@ -5,7 +5,7 @@ date: 2026-12-13 00:02:00 +0000
 tags: [interpretability, steering, lima, qwen, series]
 ---
 
-*Part 2 of a 6-part series of field notes on small-model post-training, residual-stream geometry, and bare-metal inference. [Read Part 1 here.]({{ "/2026/12/reverse-engineering-lima-combinatorial-structure/" | relative_url }})*
+*Part 2 of a 7-part series of field notes on small-model post-training, residual-stream geometry, and bare-metal inference. [Read Part 1 here.]({{ "/2026/12/reverse-engineering-lima-combinatorial-structure/" | relative_url }})*
 
 ---
 
@@ -52,7 +52,7 @@ All inter/intra-source centroid distance ratios drop below `1.0`. LIMA isn't six
 
 Running whitened PCA (`K = 6`, all Kaiser eigenvalues `> 1.0`: `1.96, 1.82, 1.65, 1.47, 1.10, 1.05`, capturing **69.48%** of clean 13D variance) followed by orthogonal Varimax rotation yields an orthonormal 6D coordinate system (`Cov(z)_train = I_6`; held-out `N = 300` `max |r| = 0.1445`; `11/12` underlying dimensions generalize OOD to UltraFeedback with `KS < 0.30`).
 
-Better yet: truncating `Qwen3.5-4B` to just **`layers[0..10]`** (`11 / 32` layers, ~3× faster forward pass) reproduces all 6 coordinates to machine precision (`r = 0.99932 – 0.99998`):
+Better yet: truncating `Qwen3.5-4B` to just **`layers[0..10]`** (`11 / 32` layers, ~3× faster forward pass) reproduces all 6 coordinates to near-exact parity (`r = 0.99932 – 0.99998`):
 
 | Axis | Semantic Poles (`−` ↔ `+`) | 11-Layer Parity *r* | Löwdin Alignment |
 |---|---|---:|---:|

@@ -5,7 +5,7 @@ date: 2026-12-13 00:05:00 +0000
 tags: [interpretability, deltanet, gsm8k, inference, qwen, series]
 ---
 
-*Part 5 of a 6-part series of field notes on small-model post-training, residual-stream geometry, and bare-metal inference. [Read Part 4 here.]({{ "/2026/12/jacobian-lens-concept-graphs-and-perplexity-divergence/" | relative_url }})*
+*Part 5 of a 7-part series of field notes on small-model post-training, residual-stream geometry, and bare-metal inference. [Read Part 4 here.]({{ "/2026/12/jacobian-lens-concept-graphs-and-perplexity-divergence/" | relative_url }})*
 
 ---
 
@@ -79,8 +79,10 @@ Now put the pieces together in two strictly budget-matched (`≤ 1,024` tokens) 
 
 Zero gradient steps. Zero calculator tools. Just a `19 KB` rank-1 contrastive adapter and a confidence-gated `</think>` close—turning a `17.1%` looping small model into a `50.5%` zero-loop solver.
 
+*(Methodological caveat: the contrastive `within_onset` LoRA directions were extracted from the same 1,319 GSM8K rollouts and the `min_ans_prob ≥ 0.90` threshold was evaluated without a separate held-out split. The universal force-close jump `17.13% → 45.56%` uses no fitted parameters, while the additional `+4.93 pp` from the `r=1` restart should be read as an in-sample result pending held-out validation.)*
+
 ---
 
 ### Next in the Series
 
-In **Part 6** (the finale), we *do* turn on gradient updates—freezing `embed_tokens` + `L0–L10` bit-exactly and training a **rank-1 (`0.043%` params) calculator GRPO** adapter on `Qwen3.5-0.8B-Base`, proving causal symbolic delegation, and showing why adding dense LLM prose-step rewards actually *hurts* verifiable math (`50.5% → 42.0%`).
+In **Part 6**, we *do* turn on gradient updates—freezing `embed_tokens` + `L0–L10` bit-exactly and training a **rank-1 (`0.043%` params) calculator GRPO** adapter on `Qwen3.5-0.8B-Base`, proving causal symbolic delegation, and looking at a single-seed comparison where adding dense LLM prose-step rewards moved accuracy down (`50.5% → 42.0%`) while nearly tripling runtime.

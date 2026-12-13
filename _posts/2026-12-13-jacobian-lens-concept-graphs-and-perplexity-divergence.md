@@ -5,11 +5,11 @@ date: 2026-12-13 00:04:00 +0000
 tags: [interpretability, jacobian-lens, lora, qwen, series]
 ---
 
-*Part 4 of a 6-part series of field notes on small-model post-training, residual-stream geometry, and bare-metal inference. [Read Part 3 here.]({{ "/2026/12/pure-c99-zero-vram-prompt-router/" | relative_url }})*
+*Part 4 of a 7-part series of field notes on small-model post-training, residual-stream geometry, and bare-metal inference. [Read Part 3 here.]({{ "/2026/12/pure-c99-zero-vram-prompt-router/" | relative_url }})*
 
 ---
 
-In Parts 1–3, we stayed at Layer 10—the input-encoding manifold of `Qwen/Qwen3.5-4B`. Now we climb into the upper half of the network (`L23–L28`) using the **Jacobian-Lens** (`jlens`).
+In Parts 2 and 3, we stayed at Layer 10—the input-encoding manifold of `Qwen/Qwen3.5-4B`. Now we climb into the upper half of the network (`L23–L28`) using the **Jacobian-Lens** (`jlens`).
 
 Standard logit-lens projects an intermediate hidden state `h_l` straight through the unembedding matrix, which often fails because intermediate layers sit in a rotated, differently scaled coordinate frame than `h_final`. The Jacobian-Lens fixes this by linearly transporting `h_l` along the average input–output Jacobian:
 
@@ -76,7 +76,7 @@ Here is the result that should make anyone skeptical of evaluating fine-tunes by
 A **`0.3%`** difference in cross-entropy hid a **`13–1` blowout** on actual structured generation.
 
 And when allowed to train freely, what did the gates actually learn?
-- The global transition midpoint `l0` moved from `16.00` → **`15.997`**—confirming to three decimal places that the Jacobian analysis had already found the exact architectural transition point.
+- The global transition midpoint `l0` moved only from `16.00` → **`15.997`** (consistent with—though not by itself proof of, since small gradients could also keep it near initialization—the Jacobian midpoint).
 - Meanwhile, the early-layer gate selectivity slope `k` steepened by **`+27%`**, sharpening the separation between the frozen-like early trunk and the adaptable upper layers.
 
 ---

@@ -5,7 +5,7 @@ date: 2026-12-13 00:01:00 +0000
 tags: [datasets, lima, post-training, series]
 ---
 
-*Part 1 of a 6-part series of field notes from an ongoing experiment directory on small-model post-training, residual-stream geometry, and bare-metal inference.*
+*Part 1 of a 7-part series of field notes from an ongoing experiment directory on small-model post-training, residual-stream geometry, and bare-metal inference.*
 
 ---
 
@@ -58,7 +58,7 @@ That split is the key move. In `Comm_800`, *almost every pair* looks wildly sign
 | `speech_act × perspective` | `3.1e-04` (`0.142`) | `0.035` (`0.183`) | **`0.382` (`0.044`)** | **Exact Orthogonal (`Single_1000`)** |
 | `task_intent × resp_len` | `4.0e-185` (`0.747`) | **`0.015` (`0.235`)** | `2.9e-180` (`0.659`) | **WikiHow cap artifact** |
 
-Look at that table. Only **four** structural-semantic couplings survive in human-authored data—every single one anchored on `task_intent` (`T`) and `domain` (`D`). Everything else is independent.
+Look at that table. Only **four** compatibility laws (spanning the five significant pairs above—Law #4 covers both `task_intent × resp_struct` and `domain × resp_struct`) survive in human-authored data, every single one anchored on `task_intent` (`T`) and `domain` (`D`). Everything else is independent.
 
 ---
 
