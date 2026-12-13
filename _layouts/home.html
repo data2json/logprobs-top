@@ -1,8 +1,17 @@
 ---
 layout: default
 ---
-{%- include sampler.html -%}
+<header class="intro">
+  <h1>{{ page.headline | escape }}</h1>
+  <p>{{ site.description | escape }}</p>
+</header>
+{% include sampler.html %}
 {{ content }}
+<ul class="focus" aria-label="Focus areas">
+  <li><h2>01 / Post-Training</h2><p>RLVR, GRPO, and squeezing capability out of 0.8B–4B models.</p></li>
+  <li><h2>02 / Interpretability</h2><p>Probes, attention-head diagnostics, and weight-level mechanics.</p></li>
+  <li><h2>03 / Systems</h2><p>Zero-copy inference, custom kernels, and self-hosted bare-metal stacks.</p></li>
+</ul>
 <section id="posts" aria-labelledby="posts-h">
   <h2 id="posts-h" class="ledger-h">Posts</h2>
   <ul class="ledger">

@@ -126,7 +126,7 @@ pre > code, .highlight code { color: $text; padding: 0; border: 0; background: n
 }
 
 // ---- Header / footer ------------------------------------------------------
-.bar { border-bottom: 1px solid $border; font: 13px/1 $mono; }
+.bar { border-bottom: 1px solid $border; font: .8125rem/1 $mono; }
 .bar-in, .foot-in { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .bar-in::after, .foot-in::after { content: none; }
 .bar-in { height: 52px; }
@@ -136,37 +136,60 @@ pre > code, .highlight code { color: $text; padding: 0; border: 0; background: n
   a, a:visited { color: $muted; }
   a:hover { color: $text; }
 }
-button { font: 12px/1 $mono; color: $text; background: $bg-raised; border: 1px solid $border; border-radius: 5px; padding: 6px 9px; cursor: pointer; }
+button { font: .8125rem/1 $mono; color: $text; background: $bg-raised; border: 1px solid $border; border-radius: 5px; padding: 6px 9px; cursor: pointer; }
 button:hover { border-color: $accent; }
 :focus-visible { outline: 2px solid $accent; outline-offset: 2px; }
 [hidden] { display: none !important; }
 .kbd { white-space: nowrap; }
-.foot { border-top: 1px solid $border; padding: 20px 0; font: 12px/1.7 $mono; color: $muted; }
+.foot { border-top: 1px solid $border; padding: 20px 0; font: .8125rem/1.7 $mono; color: $muted; margin-top: 4rem; }
 .foot-in { flex-wrap: wrap; }
 .ok { color: $accent; }
+
+// Flow naturally: minima pins the footer to a 100vh column
+body { min-height: 0; }
+
+// ---- Intro and focus strip -------------------------------------------------
+.intro {
+  margin: 1rem 0 2rem;
+  h1 { margin: 0 0 .6rem; font-size: 2.25rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; text-wrap: balance; }
+  p { margin: 0; max-width: 60ch; color: #a1a1aa; font-size: 1.05rem; line-height: 1.6; }
+}
+.focus {
+  list-style: none; margin: 0 0 4rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid $border; border-radius: 10px;
+  li { padding: 14px 16px; }
+  li + li { border-left: 1px solid $border; }
+  h2 { margin: 0 0 6px; font: 600 .8125rem $mono; letter-spacing: 0; color: $accent; }
+  p { margin: 0; color: #a1a1aa; font-size: 1rem; line-height: 1.5; }
+}
+@media screen and (max-width: 767px) {
+  .focus { grid-template-columns: minmax(0, 1fr); }
+  .focus li + li { border-left: 0; border-top: 1px solid $border; }
+  .intro h1 { font-size: 2rem; }
+}
 
 // ---- Sampler ---------------------------------------------------------------
 .sampler {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px;
-  padding: 18px; margin-bottom: 28px; border: 1px solid $border; border-radius: 10px;
+  padding: 18px; margin-bottom: 4rem; border: 1px solid $border; border-radius: 10px;
   background:
     radial-gradient(ellipse at 20% 0%, rgba($accent, 0.09), transparent 60%),
     radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 18px 18px,
     $bg-raised;
 }
 .s-left { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-.tagline { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; margin: 0; min-height: 114px; font-size: 20px; }
+.tagline { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; margin: 0; min-height: 114px; font-size: 1rem; }
 .tagline .tok {
-  font: 600 18px/1.2 $mono; padding: 5px 8px; background: $bg;
+  font: 600 1rem/1.2 $mono; padding: 5px 8px; background: $bg;
   &[aria-pressed="true"] { border-color: $accent; background: rgba($accent, 0.16); }
   &.mutated { color: $accent; }
 }
 .s-controls {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 12px $mono;
-  label { min-width: 44px; }
-  input { flex: 1; min-width: 100px; accent-color: $accent; }
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: .8125rem $mono;
+  label { min-width: 6ch; }
+  input { flex: 1; width: 0; min-width: 70px; accent-color: $accent; }
 }
-.s-right { font: 12px/24px $mono; ol { list-style: none; margin: 0; } }
+.s-right { font: .8125rem/24px $mono; ol { list-style: none; margin: 0; } }
 .row {
   display: grid; grid-template-columns: 9ch 7ch 7ch minmax(0, 1fr); gap: 8px; align-items: center; white-space: nowrap;
   &.head { color: $muted; border-bottom: 1px solid $border; }
@@ -176,7 +199,7 @@ button:hover { border-color: $accent; }
 .track i { display: block; height: 100%; background: $accent; transform-origin: left; transform: scaleX(0); transition: transform 0.25s ease; }
 
 // ---- Post ledger -----------------------------------------------------------
-.ledger-h { margin: 0 0 8px; font: 600 12px $mono; letter-spacing: 0.1em; text-transform: uppercase; color: $muted; }
+.ledger-h { margin: 0 0 8px; font: 600 .8125rem $mono; letter-spacing: 0.1em; text-transform: uppercase; color: $muted; }
 .ledger {
   list-style: none; margin: 0; border-top: 1px solid $border;
   li { border-bottom: 1px solid $border; }
@@ -185,9 +208,10 @@ button:hover { border-color: $accent; }
     padding: 14px 12px; border-left: 2px solid transparent; color: $text; text-decoration: none;
   }
   a:hover, a:focus-visible { background: rgba(255, 255, 255, 0.03); border-left-color: $accent; }
-  time, .tag, .arrow { font: 12px $mono; color: $muted; }
+  time, .tag, .arrow { font: .8125rem $mono; color: $muted; }
   strong, .l-sub { display: block; overflow-wrap: anywhere; }
-  .l-sub { color: $muted; font-size: 14px; }
+  strong { font-size: 1.15rem; line-height: 1.4; }
+  .l-sub { color: $muted; font-size: 1rem; }
   .l-end { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; }
   .tag { border: 1px solid $border; border-radius: 4px; padding: 0 6px; }
   .arrow { display: inline-block; margin-left: 6px; transition: transform 0.2s; }
@@ -218,8 +242,8 @@ button:hover { border-color: $accent; }
 }
 html.hc {
   body { background: #000; color: #fff; }
-  .bar a, .foot, .ledger time, .ledger .tag, .ledger .l-sub, .row.head, .ledger-h, .post-meta, #cmd small { color: #d4d4d8; }
-  .bar, .foot, .sampler, .ledger, .ledger li, .ledger .tag, button, #cmd { border-color: #a1a1aa; }
+  .bar a, .foot, .ledger time, .ledger .tag, .ledger .l-sub, .row.head, .ledger-h, .intro p, .focus p, .post-meta, #cmd small { color: #d4d4d8; }
+  .bar, .foot, .sampler, .focus, .focus li, .ledger, .ledger li, .ledger .tag, button, #cmd { border-color: #a1a1aa; }
   .sampler { background: #000; }
 }
 @media (prefers-reduced-motion: reduce) {

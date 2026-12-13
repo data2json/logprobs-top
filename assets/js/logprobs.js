@@ -68,7 +68,17 @@
   // ---- Logprob sampler (hand-written, illustrative logprobs) ----
   const tagline = $('#tagline');
   if (!tagline) return;
-  const LP = [-0.08, -2.74, -4.11, -5.02, -6.30];
+  // One row per slot, matching SLOTS
+  const LP = [
+    [-0.43, -1.89, -2.30, -2.70, -3.48],
+    [-0.80, -1.19, -2.07, -2.58, -3.17],
+    [-0.30, -2.17, -2.67, -3.10, -3.45],
+    [-0.69, -1.30, -2.14, -2.73, -3.16],
+    [-0.55, -1.68, -1.97, -2.91, -3.15],
+    [-0.65, -1.47, -2.06, -2.57, -3.16],
+    [-0.85, -1.14, -2.00, -2.59, -3.17],
+    [-0.75, -1.41, -1.93, -2.46, -2.93],
+  ];
   const SLOTS = [
     ['I', 'We', 'You', 'GPUs', 'They'],
     ['got', 'have', 'log', 'ship', 'need'],
@@ -84,15 +94,14 @@
   let cur = 5;
 
   function probs() {
-    const w = LP.map((l) => Math.exp(l / Number(temp.value)));
+    const w = LP[cur].map((l) => Math.exp(l / Number(temp.value)));
     const z = w.reduce((a, b) => a + b, 0);
     return w.map((x) => x / z);
   }
-  const rows = LP.map((lp) => {
+  const rows = LP[0].map(() => {
     const li = document.createElement('li');
     li.className = 'row';
     li.innerHTML = '<span></span><span></span><span></span><span class="track"><i></i></span>';
-    li.children[1].textContent = lp.toFixed(2);
     dist.append(li);
     return li;
   });
@@ -101,7 +110,7 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'tok';
-    ['click', 'mouseenter', 'focus'].forEach((ev) => b.addEventListener(ev, () => { cur = i; render(); }));
+    ['click', 'mousemove', 'focus'].forEach((ev) => b.addEventListener(ev, () => { if (cur !== i) { cur = i; render(); } }));
     tagline.append(b, ' ');
     return b;
   });
@@ -114,11 +123,12 @@
     });
     rows.forEach((li, j) => {
       li.children[0].textContent = SLOTS[cur][j];
+      li.children[1].textContent = LP[cur][j].toFixed(2);
       li.children[2].textContent = (p[j] * 100).toFixed(1) + '%';
       li.children[3].firstChild.style.transform = `scaleX(${p[j]})`;
       li.classList.toggle('on', j === picked[cur]);
     });
-    $('#temp-out').textContent = Number(temp.value).toFixed(1);
+    $('#temp-out').textContent = Number(temp.value).toFixed(2);
   }
   temp.addEventListener('input', render);
   $('#resample').addEventListener('click', () => {
@@ -129,7 +139,7 @@
   });
   $('#reset').addEventListener('click', () => {
     picked.fill(0);
-    temp.value = 0.7;
+    temp.value = 0.85;
     cur = 5;
     render();
   });
