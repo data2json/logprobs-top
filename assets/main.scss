@@ -249,3 +249,10 @@ html.hc {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+// Wide tables and long inline code must not widen the page on phones
+.post-content {
+  table { display: block; overflow-x: auto; }
+  pre { overflow-x: auto; }
+  :not(pre) > code { overflow-wrap: anywhere; }
+}
