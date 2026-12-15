@@ -56,7 +56,7 @@ After the safety and recall fixes, we re-ran the same workload at commit `1af432
 3. **Recall that could leak between requests.** The first version staged recalled memory in one per-layer variable that any request could consume. Concurrent batches now raise.
 4. **Rotated keys on long single-chunk prompts.** With recalled memory present, the bulk-prefill shortcut removed RoPE from position 0 although the keys had been shifted by the recalled length. Every stored key would have been rotated, while the first output token still looked right. The original test used 32 tokens and never reached that path; the new one uses 640 and compares stored keys with the true ones.
 
-All four were found by reading the code. The practical lesson: make state mismatches fail loudly, and test each ingest path by length, not only by output shape.
+All four were found by reading the code.
 
 ---
 
