@@ -77,5 +77,3 @@ The right records reached the model every time. One miss is the model failing to
 - Reliable multi-step reasoning. Chains are recalled better than a 0.8B model follows them.
 - Behavior on other models, or on real documents and conversations.
 - That six or eight hand-written formats cover how facts appear in practice.
-
-The next useful test is one we did not write.
