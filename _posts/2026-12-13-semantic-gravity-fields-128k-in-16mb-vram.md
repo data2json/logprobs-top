@@ -15,11 +15,11 @@ The headline numbers on `Qwen/Qwen3.5-0.8B`:
 - **128K streaming flat-VRAM test (`test_flat_vram.py`, orbital off, 131,072 tokens):** Passed the `±0.5 MB` plateau assertion from 8K to 128K tokens with finite logits and non-looping greedy continuation.
 - **128K chat-template + Instruct sampling run (`scripts/eval_chat_template.py`, `seed=42`, 5 synthetic probes, `n = 1` each):** `128,012` tokens before probes (`128,040–128,148` during probes), **`0.000 MB`** VRAM drift (11K → 128K), **`192.9 KB`** SQLite WAL, **5/5** orbital recall hits, and **4/5** exact clean answers (zero looping, clean `<|im_end|>`).
 - **Automated end-to-end suite (`tests/test_end_to_end_niah.py`, raw completion + greedy, 4 probes, `n = 1` each):** **`0.006 MB`** VRAM drift (after first filler block → end of stream) at both ~28K (28,177–28,283 tokens) and ~112K (112,140–112,230 tokens), **4/4** orbital recall hits, and **3/4** substring answer matches. *(Each drift baseline above is from a separate run.)*
-- **Zero prompt injection, zero fine-tuning, zero external embedding models, zero vector DBs.**
+- No prompt injection, fine-tuning, external embedding model or vector database.
 
 ---
 
-## 1. Why `Qwen3.5` + SGF Is a Natural Match
+## 1. Where SGF Attaches in `Qwen3.5`
 
 `Qwen/Qwen3.5-0.8B` is a hybrid architecture: 24 layers alternating 3 **Gated DeltaNet** (`linear_attention`) layers with 1 global **`full_attention`** layer (`[3, 7, 11, 15, 19, 23]`, `num_key_value_heads = 2`, `head_dim = 256`, `partial_rotary_factor = 0.25`).
 
@@ -53,7 +53,7 @@ The core `SGFFieldLayer` kernels (`absorb_tokens`, `get_gist_frame_positions`, `
 
 ## 3. Orbital Memory & Shared-Weight KV Rehydration
 
-Compressing long streams into 384 gist centroids keeps a bounded compressed summary of older history, but exact passkeys and variable assignments need lossless recall — **without** pasting recalled text into the user prompt.
+The 384 gist centroids hold a compressed summary of older history. Exact passkeys and variable assignments need exact recall, and recalled text is not pasted into the prompt.
 
 1. **Continuous Surprisal Gate (`orbital_store.py`, `runner.py`):** During `feed_chunks`, we compute exact `fp32` token NLLs (`F.cross_entropy(logits.float(), targets, reduction="none")`) and carry `prev_last_logit` across chunk boundaries so token `0` of every chunk `> 0` gets an exact surprisal score. High-surprisal statements pass into a `≤ 4 MB` RAM inverted index + LRU backed by SQLite3 WAL; low-surprisal prose filler is dropped.
 2. **Stage 1 Bounded Multi-Hop Closure (`orbital_recall.py`):** Query tokens score the RAM inverted index by IDF (skipping anything already exact in `window`), then run up to 5-hop closure across shared `entity_keys` and `(entity, attribute)` `supersedes_id` chains, paging any disk-evicted payloads back from SQLite.
@@ -92,7 +92,7 @@ The post-answer looping and `competing_update` miss didn't recur with the chat t
 
 ---
 
-## 5. Four Subtle Bugs Caught Along the Way
+## 5. Four Bugs Found Along the Way
 
 1. **Unbounded-regime `recalled_len` rotary collision:** When `L ≤ A + S` and `recalled_len > 0`, placing `recalled` at `A` without shifting `bridge`/`window` by `+r` caused rotary positions to collide. Tracking `recalled_len` in `get_seq_length()` and shifting `bridge`/`window` during read assembly fixed it.
 2. **Dead `update_monopoly()` in live inference:** Unit tests passed, but `SGFCache` wasn't calling `layer.update_monopoly()` during real forward passes. Adding a 1-token last-query softmax probe (`< 200 KB` scratch) wired live `attn_ema` and monopoly release into every step.
