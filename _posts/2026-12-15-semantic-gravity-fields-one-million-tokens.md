@@ -11,6 +11,8 @@ Same setup: an unmodified `Qwen/Qwen3.5-0.8B` on a single RTX 4090. All needles 
 
 Code and benchmark logs: [github.com/data2json/sgf](https://github.com/data2json/sgf/tree/blog-2026-12-15).
 
+> **Update, 2026-12-15:** later baselines at 128K weaken the results below. See [the update at the end](#update-128k-baselines-and-ablations).
+
 ---
 
 ## 1. A Million Tokens
@@ -77,3 +79,29 @@ The right records reached the model every time. One miss is the model failing to
 - Reliable multi-step reasoning. In both chain misses, every hop was recalled and the model still answered wrong.
 - Behavior on other models, or on real documents and conversations.
 - That six or eight hand-written formats cover how facts appear in practice.
+
+---
+
+## Update: 128K Baselines and Ablations
+
+After publishing, we ran the comparisons this post was missing, at 131,072 tokens: stock full attention, SGF without the gist wells, and plain prompt RAG. We added five questions paraphrased away from the wording of their facts, and used new filler made of numbered archive entries. Each probe was run once, on one seed, with the code at commit `789cd00` ([logs](https://github.com/data2json/sgf/blob/blog-2026-12-15-update/benchmarks/ablations_128k_log.md)).
+
+| Mode | Exact (5) | Paraphrased (5) | Total | Cache |
+|---|:---:|:---:|:---:|---:|
+| Stock full attention | 3 | 3 | **6/10** | 1,536 MB |
+| SGF, full | 1 | 0 | 1/10 | 16.63 MB |
+| SGF without gist wells, with orbital memory | 1 | 0 | 1/10 | 16.63 MB |
+| Plain prompt RAG | 0 | 0 | 0/10 | 16.63 MB |
+| SGF with orbital memory off | 0 | 0 | 0/10 | 16.63 MB |
+
+What changes:
+
+- **At 128K, full attention is clearly better.** Its 1.5 GB cache fits easily on a 24 GB card, and it ingested at a comparable speed (12.1K vs 15.2K tok/s).
+- **Recall depended on the filler.** With numbered background lines, SGF missed exact probes of the kind that passed in sections 1 and 3. The scores in those sections reflect filler that made the planted facts stand out.
+- **Paraphrased questions fail.** Retrieval matches words, so it scored 0/5 when the question did not reuse the fact's wording.
+- **The gist wells add nothing to recall here.** Removing them gives the same 1/10 and speeds ingestion from 15.2K to 22.2K tok/s.
+
+On real text with orbital memory off, the gist wells improved perplexity only slightly over the window alone: 3.175 vs 3.249 on Python code (full attention 2.154), and 12.54 vs 12.72 on technical prose (full attention 8.39). That closes about 3.5 to 6% of the gap to full attention. The window-only run also attends to fewer tokens than SGF does, so a window with SGF's full 1,024 slots is the fair comparison, and we have not run it yet.
+
+So the claim in section 4 is narrower than it reads. Facts can come back from far outside the window when their wording is distinctive and the question reuses it. On this test, the compression itself contributed little.
+
