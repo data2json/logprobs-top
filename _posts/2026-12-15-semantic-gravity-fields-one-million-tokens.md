@@ -5,7 +5,7 @@ date: 2026-12-15 02:35:00 +0000
 tags: [sgf, kv-cache, long-context, qwen, memory, evaluation]
 ---
 
-The [first post]({% post_url 2026-12-13-semantic-gravity-fields-128k-in-16mb-vram %}) ran our clean-room **Semantic Gravity Fields (SGF)** to 128K tokens. The [second]({% post_url 2026-12-14-semantic-gravity-fields-in-vllm %}) moved it into vLLM. This one asks how far the Hugging Face path goes and how much to trust its recall.
+The [first post]({% post_url 2026-12-13-semantic-gravity-fields-128k-in-16mb-vram %}) ran our clean-room **Semantic Gravity Fields (SGF)** to 128K tokens. The [second]({% post_url 2026-12-14-semantic-gravity-fields-in-vllm %}) moved it into vLLM. This one covers the Hugging Face path at 1M tokens and its recall on formats we had not tuned for.
 
 Same setup: an unmodified `Qwen/Qwen3.5-0.8B` on a single RTX 4090. All needles are synthetic and every probe is greedy, one sample each.
 
@@ -21,7 +21,7 @@ We streamed 65,536 distinct sentences, 1,048,576 tokens in total, which is 4x th
 |---|---:|---:|---:|
 | 16K to 1M | 16.63 MB | within -0.014 MB | 12,770 to 14,569 |
 
-The global-attention cache stays at 16.63 MB and RoPE positions stay bounded. Disk is what grows: the SQLite store reached about 10 MB.
+The global-attention cache stays at 16.63 MB and RoPE positions stay bounded. The SQLite store grew to about 10 MB.
 
 Across 10 probes whose facts had left the live window:
 
@@ -74,6 +74,6 @@ The right records reached the model every time. One miss is the model failing to
 **It does not show:**
 
 - Questions that need the whole middle of a document, such as summaries.
-- Reliable multi-step reasoning. Chains are recalled better than a 0.8B model follows them.
+- Reliable multi-step reasoning. In both chain misses, every hop was recalled and the model still answered wrong.
 - Behavior on other models, or on real documents and conversations.
 - That six or eight hand-written formats cover how facts appear in practice.
