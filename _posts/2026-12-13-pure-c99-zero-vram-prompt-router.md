@@ -5,7 +5,7 @@ date: 2026-12-13 00:03:00 +0000
 tags: [systems, c99, routing, qwen, inference, series]
 ---
 
-*Part 3 of a 7-part series of field notes on small-model post-training, residual-stream geometry, and bare-metal inference. [Read Part 2 here.]({{ "/2026/12/layer10-attention-sink-mirage-and-manifold-steering/" | relative_url }})*
+*Part 3 of a 7-part series of field notes on small-model post-training, residual-stream geometry, and bare-metal inference. [Read Part 2 here.]({{ "/2026/12/layer10-attention-sink-mirage-and-manifold-steering/" | relative_url }}) For the full C99 code, `104.6K`-teacher autoresearch cycles, `0.8B` distillation audit, and model-agnostic judge router behind this note, see [L10 Part 3]({% post_url 2026-12-20-l10-part-3-four-microsecond-router %}), [Part 4]({% post_url 2026-12-20-l10-part-4-distilling-and-slicing-l10-on-cpu %}), and [Part 5]({% post_url 2026-12-20-l10-part-5-routing-inference-and-judges %}).*
 
 ---
 

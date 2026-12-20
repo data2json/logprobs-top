@@ -5,7 +5,7 @@ date: 2026-12-13 00:02:00 +0000
 tags: [interpretability, steering, lima, qwen, series]
 ---
 
-*Part 2 of a 7-part series of field notes on small-model post-training, residual-stream geometry, and bare-metal inference. [Read Part 1 here.]({{ "/2026/12/reverse-engineering-lima-combinatorial-structure/" | relative_url }})*
+*Part 2 of a 7-part series of field notes on small-model post-training, residual-stream geometry, and bare-metal inference. [Read Part 1 here.]({{ "/2026/12/reverse-engineering-lima-combinatorial-structure/" | relative_url }}) For the full Layer-10 code, logs, and unpublished experiments behind this summary, see [L10 Part 1]({% post_url 2026-12-20-l10-part-1-what-layer-10-encodes %}).*
 
 ---
 
