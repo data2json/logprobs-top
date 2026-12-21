@@ -85,3 +85,5 @@ northernstar fit --seeds my_seeds.jsonl --mode custom-subspace --axes 5 -o my_pr
 northernstar generate --profile my_profile.npz --n 500 --with-completions -o synth.jsonl
 northernstar audit --candidates synth.jsonl --profile my_profile.npz
 ```
+
+*(Follow-up: in [Variance-Sorted Residuals and the 16D Layer-10 Prompt Atlas]({% post_url 2026-12-21-variance-sorted-residuals-and-16d-l10-prompt-atlas %}), we audit all `2,560` channels of Layer 10 on CPU, uncover `10` additional orthogonal axes in `ch[64..2559]` that triple held-out `LIMA-test` variance coverage, and fold them into a `7.5 µs` C99 pre-gate and `NorthernStar v0.2.0`.)*
