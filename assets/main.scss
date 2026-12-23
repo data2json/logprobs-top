@@ -77,9 +77,11 @@ blockquote {
 table {
   color: $text;
   border: 1px solid $border;
-  font-size: 15px;
-  th { background-color: $bg-raised; border: 1px solid $border; color: $text-strong; }
-  td { border: 1px solid $border; }
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.4;
+  th, td { padding: 7px 10px; border: 1px solid $border; }
+  th { background-color: $bg-raised; color: $text-strong; white-space: nowrap; }
   tr:nth-child(even) { background-color: rgba(255, 255, 255, 0.02); }
 }
 
@@ -252,7 +254,18 @@ html.hc {
 
 // Wide tables and long inline code must not widen the page on phones
 .post-content {
-  table { display: block; overflow-x: auto; }
+  table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table code {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    font-size: 12.5px;
+  }
   pre { overflow-x: auto; }
   :not(pre) > code { overflow-wrap: anywhere; }
 }
