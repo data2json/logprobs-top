@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Introducing FlintStone-4B: A 5-LoRA Synthetic Pre-Training Data Forge on One RTX 4090"
-subtitle: "Reproducing PleiAs SYNTH's 6-axis query priors and stenographic reasoning on Qwen3.5-4B—and extending it with causal RLVR Q -> I -> A blueprint planning (94.16% GSM8K), live vLLM logprob entropy tags, and 1-token corpus triage."
+subtitle: "Five co-resident Qwen3.5-4B LoRAs combining causal RLVR Q -> I -> A blueprint planning (94.16% GSM8K), 20-domain stenographic reasoning with live vLLM logprob entropy tags, container-free 15-language answering, and 1-token corpus triage."
 date: 2026-12-27 03:20:00 +0000
 tags: [flintstone, synth, pretraining, rlvr, grpo, qwen, vllm, release]
 ---
@@ -10,9 +10,7 @@ Earlier this week we released **[KeyStone-0.8B](https://logprobs.top/2026/12/int
 
 Today we're releasing the data-generation half of that stack: **FlintStone-4B**—an Apache-2.0 suite of **5 co-resident LoRA adapters** on [`Qwen/Qwen3.5-4B`](https://huggingface.co/Qwen/Qwen3.5-4B) plus a standalone `vLLM` CLI that synthesizes, verifies, and publishes pre-training corpora end-to-end on a single `24 GiB` GPU.
 
-Motivated by [PleiAs](https://huggingface.co/PleIAs)'s [***It's All Training***](https://arxiv.org/abs/2609.37891) ([**SYNTH**](https://huggingface.co/datasets/PleIAs/SYNTH) / [**BAGUETTOTRON**](https://huggingface.co/PleIAs/Baguettotron), NeurIPS 2026)—which collapses pre-, mid-, and post-training into one verified synthetic next-token stream—**FlintStone** reproduces SYNTH's 6-axis constraint-prior query generator (`80% positive / 10% negative / 5% absurd / 5% ambiguous` across 15 languages) and 7 stenographic task adapters, then extends them with **Causal RLVR `Q → I → A` Blueprint Planning (`94.16%` GSM8K)**, **20-domain frontier reasoning (`97.73%` `OpenFrontier-10K` QAG)**, **container-free standalone answering**, and **1-token Platt-calibrated corpus triage**.
-
-> **Foundational Credit — PleiAs *It's All Training* (NeurIPS 2026):** FlintStone is an independent open-source (`Apache-2.0`) reproduction and `Q → I → A` RLVR extension of the synthetic pre-training auxiliary pipeline introduced in [***It's All Training*** (`arXiv:2609.37891`)](https://arxiv.org/abs/2609.37891), alongside the [**`PleIAs/SYNTH`**](https://huggingface.co/datasets/PleIAs/SYNTH) corpus (`CC-BY-4.0`) and the [**`PleIAs/Baguettotron`**](https://huggingface.co/PleIAs/Baguettotron) / [**`baguettotron-600m`**](https://huggingface.co/PleIAs/baguettotron-600m) / [**`Baguettotron-MoE`**](https://huggingface.co/PleIAs/Baguettotron-MoE) model suite.
+Using [PleiAs](https://huggingface.co/PleIAs)'s [***It's All Training***](https://arxiv.org/abs/2609.37891) ([**SYNTH**](https://huggingface.co/datasets/PleIAs/SYNTH) / [**BAGUETTOTRON**](https://huggingface.co/PleIAs/Baguettotron), NeurIPS 2026) as the motivation for the single-stage pre-training data format—6-axis constraint-prior queries (`80% positive / 10% negative / 5% absurd / 5% ambiguous` across 15 languages) paired with compact stenographic `<think>` traces—**FlintStone** combines **Causal RLVR `Q → I → A` Blueprint Planning (`94.16%` GSM8K)**, **20-domain frontier reasoning (`97.73%` `OpenFrontier-10K` QAG)**, **live `vLLM` logprob Shannon entropy (`⟨H≈X.X⟩`)**, **container-free standalone answering**, and **1-token Platt-calibrated corpus triage**.
 
 - **Hugging Face Collection (5 LoRAs + Sample Corpus):** [huggingface.co/collections/essobi/flintstone-5-lora-synthetic-pre-training-data-forge](https://huggingface.co/collections/essobi/flintstone-5-lora-synthetic-pre-training-data-forge-6b30812b3195a1105bd601c2)
 - **GitHub Repository & CLI (`Apache-2.0`):** [github.com/data2json/FlintStone](https://github.com/data2json/FlintStone)
