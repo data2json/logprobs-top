@@ -1,14 +1,14 @@
 ---
 layout: post
 title: "Unlocking the 4090 Tensor Clamp From the UEFI Pre-Driver Window"
-subtitle: "Replaying NVIDIA's four-write Ada PLM unlock chain from a GRUB-chainloaded EFI app on a locked-down Ubuntu box, then sweeping 400→600 W to find where the headroom actually runs out."
+subtitle: "Replaying NVIDIA's four-write Ada PLM unlock chain from a GRUB-chainloaded EFI app, then sweeping 400→600 W to find where the tensor headroom actually runs out."
 date: 2026-12-31 02:00:00 +0000
 tags: [uefi, nvidia, rtx-4090, ada, tensor, bare-metal, plm, power-sweep, gpu]
 ---
 
 The RTX 4090 ships with a factory clamp on its tensor cores. Not a marketing SKU difference—an actual hardware gate, enforced by NVIDIA's **Privilege Level Mask (PLM)** on the PRI bus, that silently drops any attempt by the host or driver to rewrite the speed-override registers. The only entity allowed through the gate is signed firmware running in heavy-secure mode. There is no user-reachable hook *before the driver loads* on a running OS—except one: the **UEFI DXE pre-driver window**.
 
-This is a field note on taking [`nv-uefi-unlocker`](https://github.com/physicsdolphin/nv-uefi-unlocker) `v2.3.0-rc7` (GPL-2.0-only, my own authorized research on my own hardware) and deploying it onto `thegreenbox`—a daily-driver Ubuntu desktop with an `efivarfs` that is **100% full** and a root partition with no room to compile—then measuring exactly how much tensor headroom the unlock buys once you stop fighting the power cap.
+This is a field note on a full deploy-and-measure pass with [`nv-uefi-unlocker`](https://github.com/physicsdolphin/nv-uefi-unlocker) `v2.3.0-rc7`: replaying the unlock from the UEFI pre-driver window, proving it landed by register readback, and then quantifying exactly how much tensor headroom it buys—and where that headroom runs out against the power cap.
 
 TL;DR: the clamp comes off cleanly (proven by register readback, the only proof that counts), the measured kernels blow straight past the **stock** theoretical ceilings, and the throughput-vs-power curve **rolls over hard at ~515 W**—so `600 W` is a waste and `550 W` is the real knee.
 
@@ -35,7 +35,7 @@ That last point is the whole safety story. Nothing is permanent; a cold boot is 
 
 ## Deploying Onto a Box That Fights Back
 
-`thegreenbox` had two constraints that killed the happy path:
+Two constraints killed the happy path:
 
 - **`efivarfs` is 100% full** (`857 B` free of `128 KiB`). Running `efibootmgr -c` to add an NVRAM boot entry would, at best, fail—at worst, brick the variable store. So: **zero NVRAM**. No new boot entries, ever.
 - **Root is near-full and the git checkout has no prebuilt `BOOTX64.EFI`.** No room, no toolchain patience to compile a Rust `x86_64-unknown-uefi` loader in place.
@@ -139,4 +139,4 @@ And the unlock itself? It's a `~10 s` opt-in GRUB entry that replays a volatile 
 
 ---
 
-*Hardware: RTX 4090 (`AD102`, `10de:2684`), Ubuntu desktop. Software: `nv-uefi-unlocker v2.3.0-rc7`, GPL-2.0-only. All register values are verbatim from the loader's on-ESP log; all TFLOPS are measured (30 warmup / 200+ timed iterations, FP32 accumulate). My own hardware, my own research.*
+*Scope: RTX 4090 (`AD102`, `10de:2684`), `nv-uefi-unlocker v2.3.0-rc7`, GPL-2.0-only. All register values are verbatim from the loader's on-ESP log; all TFLOPS are measured (30 warmup / 200+ timed iterations, FP32 accumulate).*
