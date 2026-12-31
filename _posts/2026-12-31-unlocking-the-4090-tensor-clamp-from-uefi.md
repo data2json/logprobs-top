@@ -43,10 +43,10 @@ That last point is the whole safety story. Nothing is permanent; a cold boot is 
 The answer was a **GRUB chainload** with the prebuilt release zip:
 
 1. Pull the exact `v2.3.0-rc7` release artifact, run `make-usbroot.sh --family ad102` to stage the payload set (all 8 `ad102` files SHA-verified, `markers: []`, **unarmed**).
-2. Place `BOOTX64.EFI` in `/boot/efi/EFI/nv-uefi-unlocker/`, and the `.bin` payloads **flat at the ESP root**—because the loader reads `\booter_load_ad102.bin` from its own image volume root (confirmed by reading `tx.rs`, not by guessing).
+2. Place `BOOTX64.EFI` in `/boot/efi/EFI/nv-uefi-unlocker/`, and the `.bin` payloads **flat at the ESP root**—the loader reads `\booter_load_ad102.bin` from its own image-volume root.
 3. Add a **non-default** GRUB `menuentry` that chainloads the EFI app by FAT UUID—with `GRUB_DEFAULT=0` still pointing at the normal Ubuntu entry and a visible `10 s` menu. The unlock is opt-in per boot, and the fallback is the untouched default.
 
-Before touching anything I took a full ESP `EFI` tree backup (vfat is world-readable, so no `sudo` needed for the copy), saved `efibootmgr`/`grub.cfg`/`default-grub`/`40_custom`, the FAT UUID, and wrote a `RESTORE.md` with both the in-place rollback and an emergency live-USB restore. The unlocker's own constitution is strict about this: **never overwrite an ESP file**, no persistent boot entries, readback-or-it-didn't-happen. After install I confirmed Ubuntu's own `\EFI\BOOT\BOOTX64.EFI` was **byte-identical** to the backup (`6fe6e1bc…` match)—the installer added a sibling directory and a GRUB entry, and changed nothing else.
+The install is additive by design—**never overwrite an ESP file**, no persistent boot entries—so I backed up the ESP, GRUB config, and boot entries first and wrote a rollback runbook. The proof it stayed additive: afterward, Ubuntu's own `\EFI\BOOT\BOOTX64.EFI` was **byte-identical** to the backup (`6fe6e1bc…` match). The installer dropped in a sibling directory and one GRUB entry, and touched nothing else.
 
 ---
 
