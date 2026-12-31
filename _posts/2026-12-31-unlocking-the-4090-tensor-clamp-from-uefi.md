@@ -2,7 +2,7 @@
 layout: post
 title: "Unlocking the 4090 Tensor Clamp From the UEFI Pre-Driver Window"
 subtitle: "Replaying NVIDIA's four-write Ada PLM unlock chain from a GRUB-chainloaded EFI app on a locked-down Ubuntu box, then sweeping 400→600 W to find where the headroom actually runs out."
-date: 2026-12-31 18:00:00 +0000
+date: 2026-12-31 02:00:00 +0000
 tags: [uefi, nvidia, rtx-4090, ada, tensor, bare-metal, plm, power-sweep, gpu]
 ---
 
